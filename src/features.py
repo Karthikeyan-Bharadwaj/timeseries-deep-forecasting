@@ -18,3 +18,24 @@ def make_windows(df: pd.DataFrame, lookback: int = 48, horizon: int = 24):
     
     X_demand = []
     X_calendar = []
+    y = []
+    
+    n = len(df_feat)
+    for i in range(lookback, n - horizon + 1):
+        # Lookback input demand history
+        history = demand[i - lookback:i]
+        X_demand.append(history)
+        
+        # Calendar features at the forecast origin
+        origin_feat = df_feat.iloc[i - 1][["sin_hour", "cos_hour", "sin_dow", "cos_dow"]].values
+        X_calendar.append(origin_feat)
+        
+        # Target sequence
+        target = demand[i:i + horizon]
+        y.append(target)
+        
+    X_demand = np.array(X_demand)
+    X_calendar = np.array(X_calendar, dtype=np.float32)
+    X = np.hstack([X_demand, X_calendar])
+    y = np.array(y)
+    return X, y
