@@ -1,0 +1,21 @@
+To run the forecasting pipeline:
+
+1. Setup environment and install dependencies:
+   python -m pip install -r requirements.txt
+
+2. Run the full pipeline (data generation and training):
+   python src/generate_data.py
+   python src/train.py
+
+   Or on Linux/macOS:
+   chmod +x run.sh
+   ./run.sh
+
+3. The outputs will be saved in:
+   - data/demand.csv (synthetic dataset)
+   - reports/forecast.png (actual vs forecast plot)
+   - reports/metrics.json (MAE, RMSE, MAPE metrics)
+
+4. (Optional) Run the PyTorch LSTM sequence model:
+   python -m pip install torch
+   python src/lstm_torch.py
