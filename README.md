@@ -52,3 +52,8 @@ timeseries-deep-forecasting/
 ├── requirements.txt
 ├── torun.txt
 └── license.md
+```
+
+## Run it
+```bash
+./run.sh        # or see torun.txt
