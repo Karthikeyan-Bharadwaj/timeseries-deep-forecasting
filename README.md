@@ -58,3 +58,7 @@ timeseries-deep-forecasting/
 ```bash
 ./run.sh        # or see torun.txt
 ```
+
+## Author & License
+Developed and maintained by **Karthikeyan Bharadwaj**.
+Licensed under the [MIT License](license.md).
